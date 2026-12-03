@@ -20,8 +20,11 @@
 # `services: postgres` block and set DATABASE_URL here. The docker build/run check is
 # build.yml; shipping an image is manual-deploy.yml.
 #
-# Each command runs under an inner `timeout` that is shorter than the job's
-# timeout-minutes, so a hang is reported as a failed step instead of a cancelled job.
+# Each command runs under an inner `timeout` so a hang is reported as a failed step instead
+# of a cancelled job. The inner limits (install 600 s, typecheck 360 s, unit tests 420 s,
+# 1380 s in all, plus 10 s of kill grace each) must stay well under the job's 30 minutes
+# (1800 s), which leaves about 6 minutes for checkout, setup-node and the report. If you
+# raise an inner limit, raise timeout-minutes with it.
 name: Tests
 
 on:
@@ -40,7 +43,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +59,7 @@ jobs:
         run: |
           set -o pipefail
           D="$RUNNER_TEMP/devfab"; mkdir -p "$D"; rc=0
-          timeout -k 10 300 npm ci --no-audit --no-fund 2>&1 | tee "$D/install.log" || rc=${PIPESTATUS[0]}
+          timeout -k 10 600 npm ci --no-audit --no-fund 2>&1 | tee "$D/install.log" || rc=${PIPESTATUS[0]}
           echo "$rc" > "$D/install.rc"
           exit "$rc"
 
