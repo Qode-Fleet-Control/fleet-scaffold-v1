@@ -145,7 +145,7 @@ jobs:
             tail=""; [ -f "$D/$1.log" ] && tail=$(tail -n 150 "$D/$1.log" | tail -c 8192)
             steps=$(jq -c --arg n "$2" --arg o "$outcome" --argjson rc "$rc" --arg t "$tail" \
               '. + [{name: $n, outcome: $o, exit_code: $rc, log_tail: $t}]' <<<"$steps")
-            if [ "$outcome" != success ]; then
+            if [ "$outcome" != success ] && { [ "$outcome" != skipped ] || [ "$3" = setup ]; }; then
               failed=$(jq -c --arg n "$2" '. + [$n]' <<<"$failed")
               if [ "$3" = setup ]; then status=setup_failed; elif [ "$status" = passed ]; then status=failed; fi
             fi
@@ -160,6 +160,7 @@ jobs:
             '{schema: 1, workflow: "build", repo: $repo, sha: $sha, ref: $ref, event: $event,
               run_id: $run_id, run_attempt: $run_attempt, status: $status, steps: $steps,
               failed_steps: $failed}' > "$out"
+          summary="$D/summary.md"
           {
             echo "### Devfab CI result: $status"
             echo
@@ -170,7 +171,9 @@ jobs:
               echo
               echo "⚠ Failed: $(jq -r '.failed_steps | join(", ")' "$out"). Devfab is fixing it, no action needed."
             fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > "$summary"
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          cat "$summary"
           if [ "$status" != passed ]; then
             echo "::warning title=Devfab CI result::Failed: $(jq -r '.failed_steps | join(", ")' "$out"). Devfab is fixing it, no action needed."
           fi
