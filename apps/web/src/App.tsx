@@ -1,21 +1,25 @@
-import { Link, Route, Switch } from "wouter";
-import HomePage from "./pages/HomePage";
+import { lazy, Suspense } from "react";
+import { Route, Switch } from "wouter";
+import { LoadingState } from "@/components/layout/states";
+import StartPage from "./pages/StartPage";
+
+// Routes. The first UI ticket replaces StartPage with the app's first screen and wraps
+// the app's pages in ONE of the layouts in components/layout (see DESIGN.md §1).
+//
+// Example pages (src/examples) exist only in development: in a production build
+// `import.meta.env.DEV` is false, so this import is removed from the bundle.
+const ExampleRoutes = import.meta.env.DEV ? lazy(() => import("@/examples/ExampleRoutes")) : null;
 
 export default function App() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
-      <header className="mb-8 flex items-baseline justify-between">
-        <Link href="/" className="text-xl font-semibold tracking-tight">
-          Scaffold
-        </Link>
-        <span className="text-sm text-gray-500">React · Vite · Tailwind</span>
-      </header>
+    <Suspense fallback={<div className="p-8"><LoadingState rows={3} /></div>}>
       <Switch>
-        <Route path="/" component={HomePage} />
+        <Route path="/" component={StartPage} />
+        {ExampleRoutes && <Route path="/examples/*?" component={ExampleRoutes} />}
         <Route>
-          <p className="text-gray-500">Not found.</p>
+          <div className="p-8 text-muted-foreground">Page not found.</div>
         </Route>
       </Switch>
-    </div>
+    </Suspense>
   );
 }
