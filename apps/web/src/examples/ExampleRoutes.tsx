@@ -12,11 +12,16 @@ import LoginExample from "./LoginExample";
 import ProfileExample from "./ProfileExample";
 import SettingsExample from "./SettingsExample";
 import ShopExample from "./ShopExample";
-import { businessNav } from "./routes";
+import { businessNav, sampleUser } from "./routes";
 
 // Every example page. Loaded only in development (see App.tsx). The business-app pages
 // share one sidebar layout; the others bring their own layout inside the page.
-const Business = ({ children }: { children: ReactNode }) => <SidebarLayout groups={businessNav}>{children}</SidebarLayout>;
+// A signed-in app passes its real user and sign-out handler the same way.
+const Business = ({ children }: { children: ReactNode }) => (
+  <SidebarLayout groups={businessNav} user={sampleUser}>
+    {children}
+  </SidebarLayout>
+);
 
 export default function ExampleRoutes() {
   return (

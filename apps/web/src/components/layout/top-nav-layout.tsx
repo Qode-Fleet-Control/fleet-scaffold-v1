@@ -5,15 +5,25 @@ import { cn } from "@/lib/utils";
 import { Brand } from "./brand";
 import { ModeToggle } from "./mode-toggle";
 import { activeHref } from "./nav";
+import { TopBarUserMenu, type UserMenuProps } from "./user-menu";
 
 // LAYOUT: top bar. For consumer apps with a few sections (bookings, habits, social,
 // personal finance). Links in the top bar on desktop; on a phone they move to a tab bar
 // at the bottom of the screen, where thumbs reach. Keep it to 5 links or fewer.
-export function TopNavLayout({ items = navigation, children }: { items?: NavItem[]; children: ReactNode }) {
+// Signed-in apps pass `user` (and `onSignOut`): an avatar menu on the right of the bar.
+export function TopNavLayout({
+  items = navigation,
+  user,
+  children,
+}: {
+  items?: NavItem[];
+  user?: UserMenuProps;
+  children: ReactNode;
+}) {
   const active = activeHref(usePathname(), items.map((i) => i.href));
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
+      <header className="sticky top-0 z-[5] border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4">
           <Brand />
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -31,8 +41,9 @@ export function TopNavLayout({ items = navigation, children }: { items?: NavItem
               </Link>
             ))}
           </nav>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-1">
             <ModeToggle />
+            {user && <TopBarUserMenu {...user} />}
           </div>
         </div>
       </header>

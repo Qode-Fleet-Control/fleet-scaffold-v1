@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemSeparator, ItemTitle } from "@/components/ui/item";
-import { consumerNav } from "./routes";
+import { consumerNav, sampleUser } from "./routes";
 
 // EXAMPLE (top-bar layout): a profile screen. Who you are, a short menu of rows that each
 // open one thing, and sign-out set apart at the bottom.
@@ -15,7 +15,7 @@ const rows = [
 
 export default function ProfileExample() {
   return (
-    <TopNavLayout items={consumerNav}>
+    <TopNavLayout items={consumerNav} user={sampleUser}>
       <div className="mx-auto max-w-xl space-y-6">
         <div className="flex items-center gap-4">
           <Avatar className="size-14"><AvatarFallback>LP</AvatarFallback></Avatar>

@@ -5,7 +5,7 @@ import { EmptyState } from "@/components/layout/states";
 import { Button } from "@/components/ui/button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { consumerNav } from "./routes";
+import { consumerNav, sampleUser } from "./routes";
 
 // EXAMPLE (top-bar layout): a consumer app screen. One main action, tabs for the two
 // views people switch between, and a list of Items rather than a table: on a phone a
@@ -18,7 +18,7 @@ const upcoming = [
 
 export default function BookingsExample() {
   return (
-    <TopNavLayout items={consumerNav}>
+    <TopNavLayout items={consumerNav} user={sampleUser}>
       <PageHeader title="Your bookings" description="Three classes this week." actions={<Button><CalendarPlus /> Book a class</Button>} />
       <Tabs defaultValue="upcoming">
         <TabsList>

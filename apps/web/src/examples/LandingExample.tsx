@@ -1,4 +1,5 @@
 import { CalendarCheck, Check, CreditCard, MessageSquare } from "lucide-react";
+import { formatMoney } from "@/lib/format";
 import { Section, SiteLayout } from "@/components/layout/site-layout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,9 @@ import { siteNav } from "./routes";
 
 // EXAMPLE (website layout): a landing page. Hero with one clear promise and two actions,
 // three features, pricing, a closing call to action. Each band is a full-width Section.
+// HERO VISUAL: never leave half the hero empty. Show the product: a real screenshot or
+// photo from /public when the project has one, otherwise a "product glimpse" built from
+// kit components with realistic content, like HeroVisual below.
 const features = [
   { icon: CalendarCheck, title: "Book in two taps", text: "Clients pick a class and pay without making an account." },
   { icon: CreditCard, title: "Paid before they arrive", text: "Cards and wallets, with refunds handled for you." },
@@ -18,6 +22,46 @@ const plans = [
   { name: "Multi-site", price: 99, blurb: "Several locations.", perks: ["Everything in Studio", "Per-site reports", "Priority support"] },
 ];
 
+const classes = [
+  { time: "07:00", name: "Sunrise Vinyasa", teacher: "Mai", left: 3 },
+  { time: "12:15", name: "Lunch Express Flow", teacher: "Khoa", left: 0 },
+  { time: "18:30", name: "Yin & Breath", teacher: "Sarah", left: 6 },
+];
+
+function HeroVisual() {
+  return (
+    <div className="relative isolate mx-auto w-full max-w-md" aria-hidden="true">
+      <div className="absolute -inset-4 -z-10 rounded-3xl bg-primary/10" />
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle>Today at Lotus Studio</CardTitle>
+          <CardDescription>Tuesday, 3 classes</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {classes.map((c) => (
+            <div key={c.time} className="flex items-center gap-3 rounded-lg border p-3">
+              <span className="w-12 text-sm font-semibold tabular-nums">{c.time}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-medium">{c.name}</span>
+                <span className="block text-xs text-muted-foreground">with {c.teacher}</span>
+              </span>
+              {c.left > 0 ? (
+                <Button size="sm" tabIndex={-1}>Book</Button>
+              ) : (
+                <Badge variant="secondary">Full</Badge>
+              )}
+            </div>
+          ))}
+        </CardContent>
+        <CardFooter className="justify-between border-t text-sm">
+          <span className="text-muted-foreground">Classes full this week</span>
+          <span className="text-lg font-semibold tabular-nums">92%</span>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}
+
 export default function LandingExample() {
   const cta = (
     <>
@@ -27,17 +71,22 @@ export default function LandingExample() {
   );
   return (
     <SiteLayout links={siteNav} actions={cta}>
-      <Section className="text-center">
-        <Badge variant="outline" className="mb-4">For yoga, dance and fitness studios</Badge>
-        <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-6xl">
-          Fill every class without the back-and-forth
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-          Online booking, payments and reminders in one place. Set up in an afternoon.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button size="lg">Start free trial</Button>
-          <Button size="lg" variant="outline">See how it works</Button>
+      <Section>
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="text-center lg:text-left">
+            <Badge variant="outline" className="mb-4">For yoga, dance and fitness studios</Badge>
+            <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-5xl xl:text-6xl">
+              Fill every class without the back-and-forth
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground lg:mx-0">
+              Online booking, payments and reminders in one place. Set up in an afternoon.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <Button size="lg">Start free trial</Button>
+              <Button size="lg" variant="outline">See how it works</Button>
+            </div>
+          </div>
+          <HeroVisual />
         </div>
       </Section>
 
@@ -69,7 +118,7 @@ export default function LandingExample() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <span className="text-4xl font-semibold tabular-nums">${p.price}</span>
+                  <span className="text-4xl font-semibold tabular-nums">{formatMoney(p.price)}</span>
                   <span className="text-muted-foreground"> / month</span>
                 </div>
                 <ul className="space-y-2 text-sm">

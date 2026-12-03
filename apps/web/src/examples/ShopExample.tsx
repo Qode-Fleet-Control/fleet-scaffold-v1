@@ -1,3 +1,4 @@
+import { formatMoney } from "@/lib/format";
 import { Dumbbell, Footprints, Package, ShoppingBag, Shirt, Star } from "lucide-react";
 import { useState } from "react";
 import { Section, SiteLayout } from "@/components/layout/site-layout";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "sonner";
-import { money } from "./data";
+
 import { siteNav } from "./routes";
 
 // EXAMPLE (website layout): a shop. Category filter, then a responsive grid of product
@@ -54,7 +55,7 @@ export default function ShopExample() {
                 </div>
               </CardContent>
               <CardFooter className="flex items-center justify-between py-4">
-                <span className="text-lg font-semibold tabular-nums">{money(p.price)}</span>
+                <span className="text-lg font-semibold tabular-nums">{formatMoney(p.price)}</span>
                 <Button size="sm" onClick={() => toast.success(`${p.name} added to cart`)}>Add to cart</Button>
               </CardFooter>
             </Card>

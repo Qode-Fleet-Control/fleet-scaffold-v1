@@ -1,5 +1,6 @@
 import { ClipboardList, LayoutDashboard, LayoutGrid, Settings, Users, CalendarDays, UserRound } from "lucide-react";
 import type { NavGroup, NavItem } from "@/config/site";
+import type { UserMenuProps } from "@/components/layout/user-menu";
 
 // Navigation used by the example pages only (the real app's lives in config/site.ts).
 export const businessNav: NavGroup[] = [
@@ -26,3 +27,10 @@ export const siteNav: NavItem[] = [
   { title: "Shop", href: "/examples/shop", icon: LayoutGrid },
   { title: "Examples", href: "/examples", icon: LayoutGrid },
 ];
+
+// The signed-in person in the examples. A real app passes its session user and its
+// sign-out call: `user={{ user: { name, email }, onSignOut: logout }}`.
+export const sampleUser: UserMenuProps = {
+  user: { name: "Lan Pham", email: "lan@hoalanstudio.vn" },
+  onSignOut: () => {},
+};

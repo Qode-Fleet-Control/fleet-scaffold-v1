@@ -27,6 +27,13 @@ is the default when nothing else does.
   app + centred sign-in), but each area uses exactly one, chosen once.
 - Navigation links for every layout come from `config/site.ts`. Add a page = add its
   route in `App.tsx` **and** its entry there.
+- **Rename the app in the same ticket.** Set `name` (and `description`, `locale`,
+  `currency`) in `config/site.ts`. "Scaffold" is a placeholder: it must never appear on a
+  shipped page (header, footer, sign-in, browser title in `index.html`).
+- **Signed-in apps pass the user to the layout**, never into the page body:
+  `<SidebarLayout user={{ user: { name, email }, onSignOut: logout }}>` puts the account
+  menu at the foot of the sidebar; `TopNavLayout` takes the same `user` and shows an avatar
+  menu in the top bar. `SiteLayout` takes `actions` (Sign in / the main call to action).
 
 ## 2. Copy the closest example page
 
@@ -75,6 +82,8 @@ All of `components/ui/*` is installed (about 60 components). Import, never re-cr
 | Charts | `ChartContainer` + recharts; colours from `var(--chart-1..5)` |
 | Empty screen | `Empty` (via `EmptyState`) |
 | Icons | `lucide-react` only |
+| Dates, prices, numbers | `formatDate`, `formatDateTime`, `formatRelative`, `formatMoney`, `formatNumber` from `@/lib/format`. Never show a raw ISO date (`2024-03-12`) or a bare `0.00` |
+| Account menu | `user` prop of `SidebarLayout` / `TopNavLayout` (see §1) |
 
 The kit is complete because installs are not available to agents: you cannot run
 `npx shadcn add` or `npm install`. If something is truly missing, compose it from these
@@ -126,3 +135,6 @@ parts and say so in your report.
 2. The screen uses only kit components and tokens (no raw colours, no hand-made buttons).
 3. Loading, empty and error states exist for every data request.
 4. It reads well at 390 px and at 1280 px, in light and dark mode.
+5. The app's own name is on every page; "Scaffold" appears nowhere.
+6. Dates, money and counts go through `@/lib/format`.
+7. A landing hero shows the product (screenshot, photo or a kit-built glimpse), not empty space.
