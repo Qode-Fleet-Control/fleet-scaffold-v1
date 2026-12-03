@@ -10,7 +10,7 @@ repos this was distilled from, with the rough edges fixed (npm workspaces, full
 | ---------- | ----------------------------------------------------------------------------- |
 | Language   | TypeScript (strict)                                                            |
 | Frontend   | React 19 + Vite, wouter (routing), TanStack Query                             |
-| UI         | Tailwind CSS 4 + shadcn/ui (Radix), lucide-react, recharts, framer-motion      |
+| UI         | Tailwind CSS 4 + every shadcn/ui component, app shell, light/dark themes (see `DESIGN.md`) |
 | Forms      | react-hook-form + @hookform/resolvers (Zod)                                    |
 | Backend    | Express 5 (helmet, cors, rate-limit, cookie-parser), esbuild bundle, pino      |
 | Database   | PostgreSQL + Drizzle ORM (drizzle-kit migrations) + drizzle-zod                |
