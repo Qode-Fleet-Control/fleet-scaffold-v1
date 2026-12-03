@@ -2,6 +2,7 @@ import { Boxes } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -15,8 +16,9 @@ import type { NavGroup } from "@/config/site";
 import { site } from "@/config/site";
 import { Link, usePathname } from "@/lib/router";
 import { activeHref } from "./nav";
+import { SidebarUserMenu, type UserMenuProps } from "./user-menu";
 
-export function AppSidebar({ groups }: { groups: NavGroup[] }) {
+export function AppSidebar({ groups, user }: { groups: NavGroup[]; user?: UserMenuProps }) {
   const pathname = usePathname();
   const active = activeHref(pathname, groups.flatMap((g) => g.items.map((i) => i.href)));
   return (
@@ -56,6 +58,11 @@ export function AppSidebar({ groups }: { groups: NavGroup[] }) {
           </SidebarGroup>
         ))}
       </SidebarContent>
+      {user && (
+        <SidebarFooter>
+          <SidebarUserMenu {...user} />
+        </SidebarFooter>
+      )}
       <SidebarRail />
     </Sidebar>
   );

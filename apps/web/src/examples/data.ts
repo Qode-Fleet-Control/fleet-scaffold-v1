@@ -44,7 +44,3 @@ export function sampleQuery<T>(data: T[]): () => Promise<T[]> {
     });
 }
 
-export const money = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
-export const date = (iso: string) =>
-  new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(iso));

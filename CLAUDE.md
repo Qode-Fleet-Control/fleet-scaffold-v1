@@ -16,5 +16,9 @@ Conventions for agents working in this repo.
   `rgb()` or palette classes like `bg-blue-500`. The brand colour is one import in
   `apps/web/src/index.css`.
 - Every data screen has loading, empty and error states (`components/layout/states.tsx`).
+- The first UI ticket renames the app in `config/site.ts` (and `index.html`'s title):
+  "Scaffold" never reaches a shipped page.
+- Dates, prices and numbers go through `@/lib/format`; the signed-in user and Sign out go
+  in the layout's `user` prop, not in the page body.
 - `src/examples` is reference material and stays out of production; don't link to it.
 

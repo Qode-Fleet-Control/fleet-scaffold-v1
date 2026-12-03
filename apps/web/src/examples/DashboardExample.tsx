@@ -1,3 +1,4 @@
+import { formatMoney } from "@/lib/format";
 import { ArrowUpRight, CreditCard, UserPlus, Users } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { PageHeader } from "@/components/layout/page-header";
@@ -6,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Link } from "@/lib/router";
-import { customers, money, monthlyRevenue } from "./data";
+import { customers, monthlyRevenue } from "./data";
 import { StatusBadge } from "./status-badge";
 
 // EXAMPLE: a dashboard. A row of stat cards (figure + change), one main chart, one short
@@ -17,7 +18,7 @@ export default function DashboardExample() {
   const last = monthlyRevenue[monthlyRevenue.length - 1];
   const prev = monthlyRevenue[monthlyRevenue.length - 2];
   const stats = [
-    { label: "Monthly revenue", value: money(last.revenue), change: `+${Math.round(((last.revenue - prev.revenue) / prev.revenue) * 100)}% from last month`, icon: CreditCard },
+    { label: "Monthly revenue", value: formatMoney(last.revenue), change: `+${Math.round(((last.revenue - prev.revenue) / prev.revenue) * 100)}% from last month`, icon: CreditCard },
     { label: "Customers", value: String(customers.length), change: "+2 this month", icon: Users },
     { label: "Sign-ups", value: String(last.signups), change: `+${last.signups - prev.signups} from last month`, icon: UserPlus },
   ];
@@ -75,7 +76,7 @@ export default function DashboardExample() {
                   <TableRow key={c.id}>
                     <TableCell className="font-medium">{c.name}</TableCell>
                     <TableCell><StatusBadge status={c.status} /></TableCell>
-                    <TableCell className="text-right tabular-nums">{money(c.mrr)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{formatMoney(c.mrr)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

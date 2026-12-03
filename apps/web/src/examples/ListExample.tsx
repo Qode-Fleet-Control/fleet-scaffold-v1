@@ -1,3 +1,4 @@
+import { formatDate, formatMoney } from "@/lib/format";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, Plus, Search, Users } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -16,7 +17,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Link } from "@/lib/router";
-import { customers, date, money, sampleQuery } from "./data";
+import { customers, sampleQuery } from "./data";
 import { StatusBadge } from "./status-badge";
 
 // EXAMPLE: a list page. Header with one primary action, a toolbar (search + filter),
@@ -124,8 +125,8 @@ export default function ListExample() {
                   <TableCell className="hidden sm:table-cell">{c.plan}</TableCell>
                   <TableCell><StatusBadge status={c.status} /></TableCell>
                   <TableCell className="hidden text-right tabular-nums md:table-cell">{c.seats}</TableCell>
-                  <TableCell className="text-right tabular-nums">{money(c.mrr)}</TableCell>
-                  <TableCell className="hidden text-muted-foreground lg:table-cell">{date(c.joined)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{formatMoney(c.mrr)}</TableCell>
+                  <TableCell className="hidden text-muted-foreground lg:table-cell">{formatDate(c.joined)}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
