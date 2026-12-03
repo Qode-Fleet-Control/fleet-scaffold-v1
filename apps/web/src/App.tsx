@@ -1,35 +1,23 @@
 import { lazy, Suspense } from "react";
 import { Route, Switch } from "wouter";
-import { AppLayout } from "@/components/app-shell/app-layout";
-import { LoadingState } from "@/components/app-shell/states";
-import { navigation } from "@/config/site";
-import { examplesNav } from "@/examples/routes";
-import HomePage from "./pages/HomePage";
+import { LoadingState } from "@/components/layout/states";
+import StartPage from "./pages/StartPage";
 
-// Example pages (src/examples) exist only in development. In a production build
-// `import.meta.env.DEV` is false, so these two imports and the "Examples" sidebar group
-// are removed from the bundle. Add the app's own pages as plain routes below.
+// Routes. The first UI ticket replaces StartPage with the app's first screen and wraps
+// the app's pages in ONE of the layouts in components/layout (see DESIGN.md §1).
+//
+// Example pages (src/examples) exist only in development: in a production build
+// `import.meta.env.DEV` is false, so this import is removed from the bundle.
 const ExampleRoutes = import.meta.env.DEV ? lazy(() => import("@/examples/ExampleRoutes")) : null;
-const ExampleLogin = import.meta.env.DEV ? lazy(() => import("@/examples/LoginExample")) : null;
-const groups = import.meta.env.DEV ? [...navigation, examplesNav] : navigation;
 
 export default function App() {
   return (
     <Suspense fallback={<div className="p-8"><LoadingState rows={3} /></div>}>
       <Switch>
-        {ExampleLogin && <Route path="/examples/login" component={ExampleLogin} />}
+        <Route path="/" component={StartPage} />
+        {ExampleRoutes && <Route path="/examples/*?" component={ExampleRoutes} />}
         <Route>
-          <AppLayout groups={groups}>
-            <Suspense fallback={<LoadingState rows={3} />}>
-              <Switch>
-                <Route path="/" component={HomePage} />
-                {ExampleRoutes && <Route path="/examples/*?" component={ExampleRoutes} />}
-                <Route>
-                  <p className="text-muted-foreground">Page not found.</p>
-                </Route>
-              </Switch>
-            </Suspense>
-          </AppLayout>
+          <div className="p-8 text-muted-foreground">Page not found.</div>
         </Route>
       </Switch>
     </Suspense>

@@ -1,13 +1,19 @@
 import type { ReactNode } from "react";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import type { NavGroup } from "@/config/site";
+import { type NavGroup, navigation } from "@/config/site";
 import { AppSidebar } from "./app-sidebar";
 import { ModeToggle } from "./mode-toggle";
 
-// Every signed-in screen renders inside this: sidebar on the left, a slim top bar, then
-// the page. On a phone the sidebar becomes a sheet opened from the top bar.
-export function AppLayout({ groups, children }: { groups: NavGroup[]; children: ReactNode }) {
+// LAYOUT: sidebar. For admin tools, internal apps and business software with many
+// sections. Sidebar on the left (a sheet on phones), slim top bar, then the page.
+export function SidebarLayout({
+  groups = [{ label: "Menu", items: navigation }],
+  children,
+}: {
+  groups?: NavGroup[];
+  children: ReactNode;
+}) {
   return (
     <SidebarProvider>
       <AppSidebar groups={groups} />

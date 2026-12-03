@@ -1,19 +1,37 @@
+import type { ReactNode } from "react";
 import { Route, Switch } from "wouter";
+import { SidebarLayout } from "@/components/layout/sidebar-layout";
+import BookingsExample from "./BookingsExample";
 import DashboardExample from "./DashboardExample";
 import DetailExample from "./DetailExample";
+import ExamplesIndex from "./ExamplesIndex";
 import FormExample from "./FormExample";
+import LandingExample from "./LandingExample";
 import ListExample from "./ListExample";
+import LoginExample from "./LoginExample";
+import ProfileExample from "./ProfileExample";
 import SettingsExample from "./SettingsExample";
+import ShopExample from "./ShopExample";
+import { businessNav } from "./routes";
 
-// Every example page inside the app shell. Loaded only in development (see App.tsx).
+// Every example page. Loaded only in development (see App.tsx). The business-app pages
+// share one sidebar layout; the others bring their own layout inside the page.
+const Business = ({ children }: { children: ReactNode }) => <SidebarLayout groups={businessNav}>{children}</SidebarLayout>;
+
 export default function ExampleRoutes() {
   return (
     <Switch>
-      <Route path="/examples/dashboard" component={DashboardExample} />
-      <Route path="/examples/list" component={ListExample} />
-      <Route path="/examples/list/:id">{(p) => <DetailExample id={p.id} />}</Route>
-      <Route path="/examples/form" component={FormExample} />
-      <Route path="/examples/settings" component={SettingsExample} />
+      <Route path="/examples" component={ExamplesIndex} />
+      <Route path="/examples/dashboard"><Business><DashboardExample /></Business></Route>
+      <Route path="/examples/list"><Business><ListExample /></Business></Route>
+      <Route path="/examples/list/:id">{(p) => <Business><DetailExample id={p.id} /></Business>}</Route>
+      <Route path="/examples/form"><Business><FormExample /></Business></Route>
+      <Route path="/examples/settings"><Business><SettingsExample /></Business></Route>
+      <Route path="/examples/bookings" component={BookingsExample} />
+      <Route path="/examples/profile" component={ProfileExample} />
+      <Route path="/examples/landing" component={LandingExample} />
+      <Route path="/examples/shop" component={ShopExample} />
+      <Route path="/examples/login" component={LoginExample} />
     </Switch>
   );
 }

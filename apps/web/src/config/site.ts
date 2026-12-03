@@ -1,6 +1,7 @@
-import { LayoutDashboard, type LucideIcon } from "lucide-react";
+import { Home, type LucideIcon } from "lucide-react";
 
-// The app's name and its sidebar. Add a page = add a route AND an entry here.
+// The app's name and its navigation. Every layout reads its links from here, so adding
+// a page = adding its route in App.tsx AND an entry below.
 export const site = {
   name: "Scaffold",
   description: "React, Vite and Express starter",
@@ -9,9 +10,4 @@ export const site = {
 export type NavItem = { title: string; href: string; icon: LucideIcon };
 export type NavGroup = { label: string; items: NavItem[] };
 
-export const navigation: NavGroup[] = [
-  {
-    label: "App",
-    items: [{ title: "Dashboard", href: "/", icon: LayoutDashboard }],
-  },
-];
+export const navigation: NavItem[] = [{ title: "Home", href: "/", icon: Home }];

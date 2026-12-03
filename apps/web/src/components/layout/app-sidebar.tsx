@@ -14,13 +14,11 @@ import {
 import type { NavGroup } from "@/config/site";
 import { site } from "@/config/site";
 import { Link, usePathname } from "@/lib/router";
-
-function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-}
+import { activeHref } from "./nav";
 
 export function AppSidebar({ groups }: { groups: NavGroup[] }) {
   const pathname = usePathname();
+  const active = activeHref(pathname, groups.flatMap((g) => g.items.map((i) => i.href)));
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
@@ -45,7 +43,7 @@ export function AppSidebar({ groups }: { groups: NavGroup[] }) {
               <SidebarMenu>
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton asChild isActive={isActive(pathname, item.href)} tooltip={item.title}>
+                    <SidebarMenuButton asChild isActive={item.href === active} tooltip={item.title}>
                       <Link href={item.href}>
                         <item.icon />
                         <span>{item.title}</span>

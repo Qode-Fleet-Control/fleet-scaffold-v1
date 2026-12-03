@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, Plus, Search, Users } from "lucide-react";
 import { useMemo, useState } from "react";
-import { PageHeader } from "@/components/app-shell/page-header";
-import { EmptyState, ErrorState, LoadingState } from "@/components/app-shell/states";
+import { PageHeader } from "@/components/layout/page-header";
+import { EmptyState, ErrorState, LoadingState } from "@/components/layout/states";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {

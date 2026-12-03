@@ -1,22 +1,14 @@
-import { Boxes } from "lucide-react";
+import { CenteredLayout } from "@/components/layout/centered-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { site } from "@/config/site";
 
-// EXAMPLE: a sign-in page. Rendered OUTSIDE the app shell (no sidebar): a centred Card
-// on the muted background, the app name above it.
+// EXAMPLE (centred layout): a sign-in page. No navigation; one card, one task.
 export default function LoginExample() {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6">
-      <div className="flex items-center gap-2 font-semibold">
-        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <Boxes className="size-4" />
-        </span>
-        {site.name}
-      </div>
-      <Card className="w-full max-w-sm">
+    <CenteredLayout>
+      <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Welcome back</CardTitle>
           <CardDescription>Sign in with your work email.</CardDescription>
@@ -37,6 +29,6 @@ export default function LoginExample() {
           </form>
         </CardContent>
       </Card>
-    </div>
+    </CenteredLayout>
   );
 }

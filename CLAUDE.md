@@ -8,11 +8,13 @@ Conventions for agents working in this repo.
 
 ## UI: use the design kit
 
-- Read `DESIGN.md` before any UI work. Build screens from `apps/web/src/components/ui`
-  (every shadcn/ui component is installed) and the example pages in `apps/web/src/examples`.
+- Read `DESIGN.md` before any UI work. Pick the layout that fits the product (DESIGN.md §1;
+  a sidebar only for admin/business tools), then build screens from
+  `apps/web/src/components/ui` (every shadcn/ui component is installed) and the example
+  pages in `apps/web/src/examples`.
 - Colours only from tokens (`bg-primary`, `text-muted-foreground`...), never `#hex`,
   `rgb()` or palette classes like `bg-blue-500`. The brand colour is one import in
   `apps/web/src/index.css`.
-- Every data screen has loading, empty and error states (`components/app-shell/states.tsx`).
+- Every data screen has loading, empty and error states (`components/layout/states.tsx`).
 - `src/examples` is reference material and stays out of production; don't link to it.
 

@@ -1,36 +1,58 @@
 # DESIGN.md: how screens in this app are built
 
-This app ships a complete design kit: every shadcn/ui component, an app shell, colour
-tokens with light and dark mode, and example pages. **Build every screen from it.** Do not
+This app ships a complete design kit: every shadcn/ui component, four page layouts,
+colour tokens with light and dark mode, and example pages. **Build every screen from it.** Do not
 hand-write a component the kit already has, and do not invent colours, spacing or fonts.
 
 The web app lives in `apps/web`. Paths below are relative to `apps/web/src`.
 
-## 1. Start from an example page
+## 1. Choose the layout first
 
-Run `npm run dev` and open the **Examples (dev only)** group in the sidebar. Each page is
-a pattern to copy. They are left out of production builds.
+The starter's home page (`pages/StartPage.tsx`) is deliberately plain: it does not decide
+what kind of product this is. **The first UI ticket picks the layout** from the product,
+replaces `StartPage` with the real first screen, and wraps the app's pages in that layout.
+If the plan went through a screen-design step (Blueprint), its screens decide; this table
+is the default when nothing else does.
 
-| You are building | Copy | Pattern |
+| The product is... | Layout | File |
 |---|---|---|
-| A list of records | `examples/ListExample.tsx` | Header + one primary action, search/filter toolbar, Table in a Card, row action menu |
-| One record | `examples/DetailExample.tsx` | Breadcrumb, header with actions, label/value facts in Cards, 2/3 + 1/3 columns |
-| Create / edit | `examples/FormExample.tsx` | zod schema + react-hook-form + `Field`; errors under each field; toast on success |
-| Settings | `examples/SettingsExample.tsx` | Tabs, one Card per group, Switch rows, Save per Card |
-| An overview | `examples/DashboardExample.tsx` | Stat cards (figure + change), one chart, one short table |
-| Sign in / sign up | `examples/LoginExample.tsx` | Centred Card outside the app shell |
+| An admin tool, internal app, CRM, back office, business software with many sections | Sidebar | `components/layout/sidebar-layout.tsx` |
+| A consumer app with 5 sections or fewer (bookings, habits, social, personal finance) | Top bar, tabs at the bottom on phones | `components/layout/top-nav-layout.tsx` |
+| Public pages: landing page, shop, blog, docs, portfolio, marketing site | Website: header, full-width sections, footer | `components/layout/site-layout.tsx` |
+| One focused task: sign in, sign up, onboarding, checkout, confirmation | Centred | `components/layout/centered-layout.tsx` |
+
+- Do not default to a sidebar and a dashboard. A sidebar is right only for the first row.
+  A home page is a dashboard only when the user's first need is numbers at a glance.
+- An app may use more than one layout for different areas (a public website + a signed-in
+  app + centred sign-in), but each area uses exactly one, chosen once.
+- Navigation links for every layout come from `config/site.ts`. Add a page = add its
+  route in `App.tsx` **and** its entry there.
+
+## 2. Copy the closest example page
+
+Run `npm run dev` and open `/examples` (also linked from the start page). Every page is a
+pattern to copy, grouped by layout. They are left out of production builds.
+
+| You are building | Copy | Layout |
+|---|---|---|
+| A list of records (table) | `examples/ListExample.tsx` | Sidebar |
+| One record | `examples/DetailExample.tsx` | Sidebar |
+| Create / edit form | `examples/FormExample.tsx` | Any |
+| Settings | `examples/SettingsExample.tsx` | Any |
+| Numbers at a glance | `examples/DashboardExample.tsx` | Sidebar |
+| A personal list on a phone (cards, not a table) | `examples/BookingsExample.tsx` | Top bar |
+| Account / profile | `examples/ProfileExample.tsx` | Top bar |
+| Landing page | `examples/LandingExample.tsx` | Website |
+| Product or content grid | `examples/ShopExample.tsx` | Website |
+| Sign in / sign up | `examples/LoginExample.tsx` | Centred |
 
 Every page that loads data shows **loading, empty and error** states. Use
-`LoadingState`, `EmptyState`, `ErrorState` from `components/app-shell/states.tsx`. See them
+`LoadingState`, `EmptyState`, `ErrorState` from `components/layout/states.tsx`. See them
 live with `/examples/list?state=loading`, `?state=empty`, `?state=error`.
 
-## 2. App shell
-
-- Every signed-in page renders inside `AppLayout` (sidebar + top bar). Do not build another.
-- Add a page: add its route in `App.tsx` **and** its sidebar entry in `config/site.ts`.
-- Each page starts with `PageHeader` (title, one-line description, actions on the right).
-  At most one primary (filled) button per page header; the rest are `variant="outline"`.
-- The app's name is `site.name` in `config/site.ts`. Change it there, nowhere else.
+Inside a layout, app pages start with `PageHeader` (title, one-line description, actions
+on the right), with at most one primary (filled) button. Website pages are built from
+full-width `Section` bands instead. The app's name is `site.name` in `config/site.ts`.
 
 ## 3. Components
 
@@ -82,7 +104,8 @@ parts and say so in your report.
   except a wide table inside its Card.
 - Grids collapse to one column on a phone: `grid gap-4 sm:grid-cols-2 lg:grid-cols-3`.
 - Hide low-priority table columns on small screens (`hidden md:table-cell`), never squeeze.
-- Page content width is set by `AppLayout` (`max-w-6xl`). Forms sit in `max-w-2xl`.
+- Content width is set by the layout (`max-w-5xl` / `max-w-6xl`). Forms sit in `max-w-2xl`.
+- On a phone, show lists as cards (`Item`) rather than a many-column table.
 
 ## 6. Accessibility
 
