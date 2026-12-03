@@ -87,8 +87,14 @@ parts and say so in your report.
   `text-destructive`, `text-success`, `text-warning`, `bg-accent`. Never write `#hex`,
   `rgb()`, `oklch()` or palette classes like `bg-blue-500` / `text-gray-600` in a screen.
   Tokens are defined in `styles/tokens.css`; add one there if you genuinely need it.
-- **The brand colour** is one line in `index.css`: `@import "./styles/presets/neutral.css"`.
-  Swap it for `blue.css`, `green.css` or `orange.css` (or a new preset) to restyle the app.
+- **The look is devfab's palette by default**: warm paper page, white cards, burnt-ember
+  primary buttons, carbon dark mode. It is one line in `index.css`:
+  `@import "./styles/presets/devfab.css"`. Swap it for `neutral.css` (black and white),
+  `blue.css`, `green.css` or `orange.css` (or a new preset) to restyle the whole app.
+- **One primary (ember) action per view**: one per page header, form or dialog (a landing
+  page may repeat its single call to action in several sections). Everything else is
+  `outline`, `ghost` or `secondary`. Ember marks the main action and focus, never a large
+  background.
 - **Dark mode** works automatically when you use tokens. Check both modes (the sun/moon
   button in the top bar).
 - **Type scale**: page title `text-2xl font-semibold tracking-tight`; card title via
